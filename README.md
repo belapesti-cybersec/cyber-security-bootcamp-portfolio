@@ -11,6 +11,6 @@ Hands-on networking and cybersecurity labs, configurations, and concise technica
 
 ## Core Focus Areas
 
-- IPv4 addressing, CIDR, and binary subnetting (completed Cisco NetAcad *Subnetting Mastery*)
+- IPv4 addressing, CIDR, and binary subnetting (completed Cisco NetAcad **Subnetting Mastery**)
 - Cisco IOS basic switch and router configuration (SSH, passwords, VLAN basics)
 - Packet capture and protocol fundamentals
