@@ -6,4 +6,3 @@ Labs and configuration notes covering device hardening, access control, and Laye
 - Switch port security and unused port shutdown
 - Access Control Lists (ACLs) and traffic filtering
 - Baseline router and switch hardening checklist
-- 
