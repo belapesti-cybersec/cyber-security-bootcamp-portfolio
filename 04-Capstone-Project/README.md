@@ -7,4 +7,3 @@ End-of-bootcamp project overview, network design, security controls, and verific
 - Addressing scheme and segmentation
 - Hardening and monitoring controls
 - Verification results and lessons learned
-- 
