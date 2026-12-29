@@ -13,6 +13,10 @@ Cisco Packet Tracer is a lightweight network **simulator** (not a real OS emulat
 - `.pka` — Guided activity file with built-in instructions and automated grading (*Check Results*).
 - `.pkz` — Compressed bundle containing a topology along with external media or background files.
 
+## Built-In Sample Networks (`File → Open Samples`)
+- The installation directory's `saves` folder ships with working reference `.pkt` topologies grouped by topic.
+- Open a sample, switch to **Simulation** mode to trace real protocol flows.
+
 ## Common Cable Types
 - **Copper Straight-Through (solid black line):** Connects unlike devices (PC ↔ switch, switch ↔ router).
 - **Copper Cross-Over (dashed black line):** Connects like devices (switch ↔ switch, router ↔ router, PC ↔ router).
