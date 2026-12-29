@@ -19,6 +19,12 @@ Cisco Packet Tracer is a lightweight network **simulator** (not a real OS emulat
 - **Console Cable (light blue):** Connects a PC serial/USB port to a device console port (*Terminal* app) for initial out-of-band setup before IP or SSH exists.
 - **Automatically Choose Connection Type (lightning icon):** Picks the cable automatically during quick lab builds.
 
+## Packet Tracer 9.2.0 Highlights
+- **Security and logging:** Modern `RADIUS` and `TACACS+` (AAA), storm control, IPv6 RA Guard, `SNMPv3`, `syslog`, ACL hit logging, and `SFTP` file transfers.
+- **Devices and fault diagnostics:** `C9200L` switch and `PT8200` router models, faulty-cable simulation with TDR cable diagnostics, plus improved interface error, `LLDP`, DHCP conflict, and IPv6 path checks.
+- **Redundancy and OT:** `VRRP` and expanded `HSRP`, building on the 9.0 industrial/OT additions (`ISA-3000` firewall, `IE-3400` switch, `Cyber Observer`).
+- **Version compatibility:** Newer releases generally open older `.pka`/`.pkt` activities, while older installations may not open `.pkt` files saved in `9.2.0`.
+
 ## Simulator vs. Emulator Limitations
 - Only a subset of Cisco IOS commands is implemented, which covers entry-level networking and security labs well, though advanced commands may return errors.
 - When full OS images are required later, network emulators such as GNS3, EVE-NG, or Cisco Modeling Labs (CML) fill that gap; for live traffic capture on real networks, use Wireshark.
