@@ -8,6 +8,11 @@ Cisco Packet Tracer is a lightweight network **simulator** (not a real OS emulat
 - **Realtime Mode:** Packets flow immediately as on a live network.
 - **Simulation Mode:** Pauses traffic so individual Protocol Data Units (PDUs) can be stepped through and inspected layer by layer (OSI / TCP-IP).
 
+## GUI (`Config`) vs. `CLI` Configuration Tabs
+- Changing settings in the `Config` tab prints the matching commands live in the **Equivalent IOS Commands** box at the bottom, bridging GUI clicks to real Cisco IOS syntax.
+- The `Config` tab only covers basic setup (hostname, interface IP/mask, port state, basic static routes and VLANs).
+- Security hardening, SSH, ACLs, port security, and `show` verification commands require the `CLI` tab (or a console cable via a PC *Terminal* app), and graded `.pka` activities often lock the `Config` tab.
+
 ## File Formats
 - `.pkt` — Standard editable topology file used for custom labs and portfolio builds.
 - `.pka` — Guided activity file with built-in instructions and automated grading (*Check Results*).
