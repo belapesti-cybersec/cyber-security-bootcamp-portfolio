@@ -22,3 +22,24 @@ Cisco Packet Tracer is a lightweight network **simulator** (not a real OS emulat
 ## Simulator vs. Emulator Limitations
 - Only a subset of Cisco IOS commands is implemented, which covers entry-level networking and security labs well, though advanced commands may return errors.
 - When full OS images are required later, network emulators such as GNS3, EVE-NG, or Cisco Modeling Labs (CML) fill that gap; for live traffic capture on real networks, use Wireshark.
+
+## Simulator vs. Emulator Options
+Only a subset of Cisco IOS commands is implemented in Packet Tracer, which covers entry-level networking and security labs well, though advanced commands may return errors.
+
+| Tool | Cost | Node Limit | Engine |
+| --- | --- | --- | --- |
+| Packet Tracer | Free | None | Simulated Cisco model |
+| CML-Free | Free | 5 active nodes | Real Cisco (`IOL`, `IOL-L2`, `ASAv`) + Linux |
+| CML-Personal | $199 / year | 20 active nodes | Real Cisco + extra images |
+| GNS3 / EVE-NG | Free base | None (GNS3) | Multi-vendor (bring your own images) |
+
+- **CML-Free caveat:** Does not support VirtualBox; it requires VMware Workstation (or ESXi / Proxmox) and significantly more RAM and disk space than Packet Tracer.
+- **Live traffic capture:** Use **Wireshark** when capturing and inspecting packets on real network interfaces.
+
+## NetAcad Security Lab VMs
+- **Cybersecurity LabVM Workstation:** Pre-built Linux practice workstation bundling core networking, log analysis, and security tools (including Wireshark).
+- **Ethical Hacker Kali Linux:** Offensive security testing distribution used strictly inside isolated virtual labs against authorised targets.
+
+## Hypervisors: VirtualBox vs. Proxmox VE
+- **VirtualBox (Type-2 / hosted):** Installs as an application on top of Windows or Linux. Best for running NetAcad lab VMs on a primary laptop without modifying the host OS.
+- **Proxmox VE (Type-1 / bare-metal):** Debian-based hypervisor installed directly on dedicated hardware and managed over a browser on port `8006`. Supports `QEMU/KVM` virtual machines, lightweight `LXC` containers, virtual bridges (`vmbr0`), VLAN/SDN networking, built-in firewalling, and snapshots (`vzdump` backups).
