@@ -18,7 +18,7 @@ Automatic Identification and Data Capture (**AIDC**) covers both radio-based tag
 ## Carrier-Grade NAT (CGNAT / RFC 6598)
 Because public IPv4 space is exhausted, ISPs often place subscribers behind a shared NAT layer instead of assigning each home router a unique public IPv4 address.
 
-- **Shared address pool:** The subscriber router's WAN interface receives an address from `100.64.0.0/10` (`100.64.0.1` – `100.127.255.254`, RFC 6598) rather than a globally routable IPv4 address.
+- **Shared address pool (not RFC 1918):** Only `100.64.0.0/10` (`100.64.0.0` – `100.127.255.255`, RFC 6598 *Shared Address Space*) is reserved for ISP CGNAT; `100.0.0.0` – `100.63.255.255` and `100.128.0.0` – `100.255.255.255` remain normal public IPv4 space. Separating this block from RFC 1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) avoids routing overlap with subscriber LANs (mesh VPNs such as Tailscale also reuse it for the same reason).
 - **Quick detection:** Compare the router's WAN IPv4 address against a public "what is my IP" lookup. If they differ, or the WAN address falls inside `100.64.0.0/10`, CGNAT is active.
 - **Inbound reachability:** Outbound traffic works normally, while inbound connections and standard port forwarding fail because the shared public IPv4 is not mapped exclusively to one subscriber.
 - **Security and SOC impact:** CGNAT blocks unsolicited inbound scans by side effect, but gives no protection against outbound malware or phishing. In log investigations, a shared public IPv4 alone does not identify one subscriber without the **source port** and an accurate **NTP-synchronised timestamp**.
