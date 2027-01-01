@@ -23,3 +23,15 @@ Because public IPv4 space is exhausted, ISPs often place subscribers behind a sh
 - **Inbound reachability:** Outbound traffic works normally, while inbound connections and standard port forwarding fail because the shared public IPv4 is not mapped exclusively to one subscriber.
 - **Security and SOC impact:** CGNAT blocks unsolicited inbound scans by side effect, but gives no protection against outbound malware or phishing. In log investigations, a shared public IPv4 alone does not identify one subscriber without the **source port** and an accurate **NTP-synchronised timestamp**.
 - **Legitimate remote access:** Request a dedicated public IPv4 or native IPv6 from the ISP, or use an outbound encrypted tunnel (such as WireGuard, Tailscale, or Cloudflare Tunnel) rather than opening inbound ports.
+
+## Outbound Encrypted Tunnels Behind CGNAT
+Instead of opening inbound router ports (which CGNAT blocks anyway), an internal host initiates an encrypted outbound tunnel and receives traffic back through that established session.
+
+| Tool | Mechanism | Best Fit |
+| --- | --- | --- |
+| WireGuard | Lightweight modern VPN protocol (`UDP`) | Direct tunnels when at least one peer has a reachable public IP |
+| Tailscale | Mesh VPN built on WireGuard with NAT traversal and `DERP` relays | Private access between your own devices behind CGNAT (`100.64.0.0/10`) |
+| Cloudflare Tunnel | Outbound connector (`cloudflared`) to Cloudflare edge servers | Publishing web apps without opening inbound router ports |
+
+- **Attack-surface trade-off:** For a private homelab, a mesh VPN like Tailscale keeps services visible only to authenticated devices rather than exposing endpoints to the public internet.
+- **SOC perspective (dual-use technique):** Threat actors rely on the same outbound-first pattern for reverse shells and command-and-control (C2) channels. Unexpected `cloudflared` binaries or unauthorised VPN clients on corporate workstations warrant investigation.
