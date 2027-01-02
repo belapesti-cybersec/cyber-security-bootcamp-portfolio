@@ -11,3 +11,10 @@
   - **Bandwidth:** Theoretical maximum link capacity (`bps`).
   - **Throughput:** Actual data transferred over time (`bps`), always lower than bandwidth due to overhead, congestion, and loss.
   - **Latency:** Delay / round-trip travel time (`ms`).
+
+## Module 2: Network Components, Types, and Connections
+- **Hosts and roles:** Directly connected devices are `hosts`; installed software determines whether a host acts as a client, a server, or both.
+- **Peer-to-Peer (`P2P`):** Easy, cheap, and low-complexity for simple file/printer sharing, but lacks centralised administration and security, does not scale, and slows under load.
+- **Infrastructure hardware categories:** `end devices` (hosts, including networked barcode scanners and card readers), `intermediate devices` (switch, router, AP), and `network media` (cables plus invisible wireless waves).
+- **ISP & home connection:** Hierarchical ISPs link over a fibre-optic backbone. A home wireless integrated router combines routing, switching, wireless AP, local IP assignment, and basic security; ISP access options include cable, `DSL`, cellular, satellite, and dial-up.
+- **Historical context:** Ethernet began at Xerox PARC in `1973` (`IEEE 802.3`) to share local cabling and printers, while Cisco (`1984`, Stanford origins) popularised multiprotocol routing between separate LANs. Early competitors such as IBM Token Ring, `FDDI`, Novell `IPX/SPX`, and AppleTalk were gradually replaced as legacy telecom, cable, and broadcast backbones converged onto shared `IP` infrastructure (with Ethernet typically running inside LANs and provider fibre backhaul rather than over coax or cellular air interfaces).
